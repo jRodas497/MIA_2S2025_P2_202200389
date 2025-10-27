@@ -18,7 +18,13 @@ func main() {
 	app := fiber.New()
 
 	// Configurar el middleware CORS
-	app.Use(cors.New())
+app.Use(cors.New(cors.Config{
+    AllowOrigins:     "http://18.222.157.187:5173",
+    AllowMethods:     "GET,POST,HEAD,PUT,DELETE,PATCH,OPTIONS",
+    AllowHeaders:     "Origin, Content-Type, Accept, Authorization",
+    AllowCredentials: true,
+}))
+
 
 	// Definir la ruta POST para recibir el comando del usuario
 	app.Post("/mia", func(c *fiber.Ctx) error {
@@ -106,5 +112,5 @@ func main() {
 	// register partition routes
 	partitions.RegisterRoutes(app)
 
-	log.Fatal(app.Listen(":3000"))
+	log.Fatal(app.Listen("0.0.0.0:3000"))
 }

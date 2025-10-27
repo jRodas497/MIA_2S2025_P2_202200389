@@ -100,7 +100,7 @@ function App() {
     }
     var entrada = editorRef.current.getValue();
     const entradaFiltrada = confirmarRmdisk(entrada);
-    const response = await fetch('http://localhost:3000/mia', {
+    const response = await fetch('http://18.222.175.187:3000/mia', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

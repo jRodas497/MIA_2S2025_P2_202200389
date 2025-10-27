@@ -8,7 +8,8 @@ if (typeof window !== 'undefined') {
   if (h === 'localhost' || h === '127.0.0.1') {
     API_BASE = 'http://localhost:3000'
   } else {
-    API_BASE = ''
+    // apuntar al backend de la instancia EC2
+    API_BASE = 'http://18.222.175.187:3000'
   }
 }
 
